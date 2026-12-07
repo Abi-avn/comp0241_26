@@ -21,7 +21,7 @@ def dynamicProgram(unaryCosts, pairwiseCosts):
     # FORWARD PASS
 
     # TODO:  fill in first column of minimum cost matrix
-
+    minimumCost[:,0] = unaryCosts[:,0]
     # Now run through each position (column)
     for cPosition in range(1,nPosition):
         # run through each node (element of column)
@@ -30,20 +30,20 @@ def dynamicProgram(unaryCosts, pairwiseCosts):
             possPathCosts = np.zeros([nNodesPerPosition,1])
             for cPrevNode in range(nNodesPerPosition):
                 # TODO  - fill in elements of possPathCosts
-                possPathCosts[cPrevNode,0] = 0 
-
+                possPathCosts[cPrevNode,0] = (minimumCost[cPrevNode,cPosition-1] + pairwiseCosts[cPrevNode,cNode] + unaryCosts[cNode,cPosition])
             # TODO - find the minimum of the possible paths 
-            minCost = 0 
-            ind = 0 
+            minCost = np.min(possPathCosts)
+            ind = np.argmin(possPathCosts)
             
             # Assertion to check that there is only one minimum cost.
             # assert(len(np.where(possPathCosts == minCost)[0]) == 1)
 
             # TODO - store the minimum cost in the minimumCost matrix
             # minimumCost[, ] = 
-            
+            minimumCost[cNode,cPosition] = minCost
             # TODO - store the parent index in the parents matrix
             # parents[, ] = 
+            parents[cNode,cPosition] = ind
 
     #BACKWARD PASS
 
@@ -52,22 +52,22 @@ def dynamicProgram(unaryCosts, pairwiseCosts):
     
     #TODO  - find the index of the overall minimum cost from the last column and put this
     #into the last entry of best path
-    minCost = 0 
-    minInd = 0 
+    minCost = np.min(minimumCost[:,-1]) 
+    minInd = np.argmin(minimumCost[:,-1])
     bestPath[-1] = minInd
 
     # TODO - find the parent of the node you just found
-    bestParent = 0 
+    bestParent = int(parents[minInd,-1])
 
     # run backwards through the cost matrix tracing the best patch
     for cPosition in range(nPosition-2,-1,-1):
         # TODO - work through matrix backwards, updating bestPath by tracing parents
         # bestPath = 
         # bestParent =
-        pass 
+        bestPath[cPosition] = bestParent
+        bestParent = int(parents[bestParent,cPosition])
 
     # TODO: REMOVE THIS WHEN YOU ARE DONE
-    bestPath = np.floor(np.random.random(nPosition)*nNodesPerPosition)
     return bestPath
 
 
@@ -85,7 +85,8 @@ def dynamicProgramVec(unaryCosts, pairwiseCosts):
     # We will update it as we move from left to right
     minimumCost = np.zeros([nNodesPerPosition, nPosition])
 
-
+    # Initialize the first column of minimumCost
+    minimumCost[:,0] = unaryCosts[:,0]
 
     # TODO: fill this function in. (hint use tiling and perform calculations columnwise with matricies)
 
