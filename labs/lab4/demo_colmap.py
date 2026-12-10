@@ -84,11 +84,11 @@ def run():
     # Assign individual options
     sift_extraction_options.num_threads = 8
     sift_extraction_options.max_image_size = 640
-    sift_extraction_options.max_num_features = 1000  # Increased to detect more features
+    sift_extraction_options.max_num_features = 3000  # Increased to detect more features
 
     sift_extraction_options.normalization = pycolmap.Normalization.L1_ROOT
 
-    pycolmap.extract_features(database_path, image_path, sift_options=sift_extraction_options)
+    pycolmap.extract_features(database_path, image_path, camera_mode=pycolmap.CameraMode.SINGLE, sift_options=sift_extraction_options)
 
     MatchingOptions = pycolmap.ExhaustiveMatchingOptions()
     MatchingOptions.block_size = 150
