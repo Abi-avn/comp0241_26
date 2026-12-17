@@ -35,8 +35,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 # and the board in sample_charuco_images/.
 SQUARES_X = 7            # squares across
 SQUARES_Y = 5            # squares down
-SQUARE_LENGTH = 30.0     # side of a chessboard square, in mm (measure your print)
-MARKER_LENGTH = 15.0     # side of an ArUco marker, in mm
+SQUARE_LENGTH = 150.0     # side of a chessboard square, in mm (measure your print)
+MARKER_LENGTH = 75.0     # side of an ArUco marker, in mm
 DICTIONARY = cv2.aruco.DICT_6X6_250
 MIN_CORNERS = 6          # skip photos with fewer corners than this
 # Windows need a display: none over SSH, or when "nogui" is given

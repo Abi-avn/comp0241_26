@@ -2,7 +2,7 @@ import cv2
 import time
 
 # --- Config ---
-CAMERA_INDEX = 2          # Change if Arducam is /dev/video2, etc.
+CAMERA_INDEX = 3          # Change if Arducam is /dev/video2, etc.
 WIDTH, HEIGHT = 1280, 720
 FPS = 30
 OUTPUT_FILE = f"arducam_{time.strftime('%Y%m%d_%H%M%S')}.mp4"

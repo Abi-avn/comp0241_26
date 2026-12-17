@@ -32,7 +32,7 @@ from camera_names import recorded_board, recorded_cameras  # noqa: E402  (noted 
 
 BOARDS = ('charuco', 'chessboard')
 CHESSBOARD_SIZE = (4, 7)  # the Week 3 chessboard (calib.io, 5 x 8 squares): inner corners, as in w3_calibration.py
-CHESSBOARD_SQUARE = 34.0  # mm: side of one printed square, as in w3_calibration.py (measure your print)
+CHESSBOARD_SQUARE = 150.0  # mm: side of one printed square, as in w3_calibration.py (measure your print)
 MIN_COMMON = 6  # skip pairs in which the two cameras share fewer corners than this
 FIX_K3 = True   # as in the Week 3 chessboard script: a few views cannot pin down k3, so keep it at 0
 MAX_STEREO_RMS = 1.0  # px: above this, some pairs are bad (the board moved between the two photos, blur)

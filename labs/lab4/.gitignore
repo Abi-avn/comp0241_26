@@ -1,3 +1,4 @@
 example/data.zip
 example/fountain/*
 example/Fountain/*
+__pycache__/*
